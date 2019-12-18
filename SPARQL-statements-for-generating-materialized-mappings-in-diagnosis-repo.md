@@ -301,7 +301,7 @@ insert
         ?mapItem a graphBuilder:cachedMapping .
         ?mapItem graphBuilder:hasMondoTerm ?mondoSub .
         ?mapItem graphBuilder:hasIcdTerm ?icdLeaf .
-        ?mapItem graphBuilder:mondoLabel ?ml .
+        ?mapItem graphBuilder:mondoLabel ?mondoLabel .
         ?mapItem graphBuilder:pathFamily ?pathFamily .
         ?mapItem graphBuilder:assertionOrientation ?assertionOrientation .
         ?mapItem graphBuilder:assertedPredicate ?assertedPredicate .
@@ -309,8 +309,8 @@ insert
         ?mapItem graphBuilder:icdAsString ?icdCode .
         ?mapItem graphBuilder:icdLabel ?icdLabel .
         ?mapItem graphBuilder:isRare ?rare .
-?mapItem graphBuilder:isCongenital ?congenital .
-?mapItem graphBuilder:isSyndromic ?syndromic .
+        ?mapItem graphBuilder:isCongenital ?congenital .
+        ?mapItem graphBuilder:isSyndromic ?syndromic .
     }
 }
 where
