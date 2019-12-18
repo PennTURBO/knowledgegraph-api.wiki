@@ -291,3 +291,61 @@ where
 	bind (if (bound(?congenital),?congenital,false) as ?congenitalBool)
 }
 ```
+
+Step 3: materialize only leaf node mappings
+```
+insert
+{
+    graph pmbb:cached_mondo_icd_mappings_LEAFONLY
+    {
+        ?mapItem a graphBuilder:cachedMapping .
+        ?mapItem graphBuilder:hasMondoTerm ?mondoSub .
+        ?mapItem graphBuilder:hasIcdTerm ?icdLeaf .
+        ?mapItem graphBuilder:mondoLabel ?ml .
+        ?mapItem graphBuilder:pathFamily ?pathFamily .
+        ?mapItem graphBuilder:assertionOrientation ?assertionOrientation .
+        ?mapItem graphBuilder:assertedPredicate ?assertedPredicate .
+        ?mapItem graphBuilder:icdVersion ?icdVer .
+        ?mapItem graphBuilder:icdAsString ?icdCode .
+        ?mapItem graphBuilder:icdLabel ?icdLabel .
+        ?mapItem graphBuilder:isRare ?rare .
+?mapItem graphBuilder:isCongenital ?congenital .
+?mapItem graphBuilder:isSyndromic ?syndromic .
+    }
+}
+where
+{
+graph pmbb:cached_mondo_icd_mappings
+{
+?mapItem a graphBuilder:cachedMapping .
+?mapItem graphBuilder:hasMondoTerm ?mondoSub .
+?mapItem graphBuilder:hasIcdTerm ?icdLeaf .
+?mapItem graphBuilder:mondoLabel ?mondoLabel .
+?mapItem graphBuilder:pathFamily ?pathFamily .
+?mapItem graphBuilder:assertionOrientation ?assertionOrientation .
+?mapItem graphBuilder:assertedPredicate ?assertedPredicate .
+?mapItem graphBuilder:icdVersion ?icdVer .
+?mapItem graphBuilder:icdAsString ?icdCode .
+?mapItem graphBuilder:icdLabel ?icdLabel .
+?mapItem graphBuilder:isRare ?rare .
+?mapItem graphBuilder:isCongenital ?congenital .
+?mapItem graphBuilder:isSyndromic ?syndromic .
+}
+
+minus
+{
+graph pmbb:cached_mondo_icd_mappings
+{
+?mapItem2 a graphBuilder:cachedMapping .
+?mapItem2 graphBuilder:hasMondoTerm ?mondoSub2 .
+?mapItem2 graphBuilder:hasIcdTerm ?icdLeaf .   
+}
+graph <http://example.com/resource/MondoTransitiveSubClasses>
+{
+?mondoSub2 rdfs:subClassOf ?mondoSub .
+filter (?mondoSub2 != ?mondoSub)
+}
+}
+
+}
+```
