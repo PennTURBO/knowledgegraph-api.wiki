@@ -349,3 +349,28 @@ filter (?mondoSub2 != ?mondoSub)
 
 }
 ```
+
+Create materialized count of number of ICD mappings for each Mondo Term
+```
+insert
+{
+    graph pmbb:countIcdMappingsPerMondoTerm
+    {
+        ?mondo pmbb:hasIcdMappingCount ?count .
+    }
+}
+#select ?mondo ?count
+where
+{
+    select ?mondo (count (distinct ?icd) as ?count) where
+    {
+        graph <http://www.itmat.upenn.edu/biobank/cached_mondo_icd_mappings>
+        {
+            ?mapping a <http://graphBuilder.org/cachedMapping> .
+            ?mapping <http://graphBuilder.org/hasMondoTerm> ?mondo .
+            ?mapping <http://graphBuilder.org/hasIcdTerm> ?icd .
+        }
+    }
+    group by ?mondo
+}
+```
