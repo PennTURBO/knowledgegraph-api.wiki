@@ -374,3 +374,72 @@ where
     group by ?mondo
 }
 ```
+
+Create materializations for the depth/reverse mapping count formula (this query takes a long time to run, and the log function used is specific to GraphDb)
+```prefix graphBuilder: <http://graphBuilder.org/>
+PREFIX pmbb: <http://www.itmat.upenn.edu/biobank/>
+PREFIX mydata: <http://example.com/resource/>
+PREFIX ofn: <http://www.ontotext.com/sparql/functions/>
+insert
+{
+    graph pmbb:cached_mondo_icd_mappings_depthTimesMappingCountFormulaOnly
+    {
+        ?mappingToInsert a graphBuilder:cachedMapping .
+        ?mappingToInsert graphBuilder:hasMondoTerm ?mondo .
+        ?mappingToInsert graphBuilder:hasIcdTerm ?icd .
+        ?mappingToInsert graphBuilder:mondoLabel ?ml .
+        ?mappingToInsert graphBuilder:pathFamily ?pathFamily .
+        ?mappingToInsert graphBuilder:assertionOrientation ?assertionOrientation .
+        ?mappingToInsert graphBuilder:assertedPredicate ?assertedPredicate .
+        ?mappingToInsert graphBuilder:icdVersion ?icdVer .
+        ?mappingToInsert graphBuilder:icdAsString ?icdCode .
+        ?mappingToInsert graphBuilder:icdLabel ?icdLabel .
+    }
+}
+Where
+{
+    graph pmbb:cached_mondo_icd_mappings
+    {
+        ?mapping a graphBuilder:cachedMapping .
+        ?mapping graphBuilder:hasMondoTerm ?mondo .
+        ?mapping graphBuilder:hasIcdTerm ?icd .
+        ?mapping graphBuilder:mondoLabel ?ml .
+        ?mapping graphBuilder:pathFamily ?pathFamily .
+        ?mapping graphBuilder:assertionOrientation ?assertionOrientation .
+        ?mapping graphBuilder:assertedPredicate ?assertedPredicate .
+        ?mapping graphBuilder:icdVersion ?icdVer .
+        ?mapping graphBuilder:icdAsString ?icdCode .
+        ?mapping graphBuilder:icdLabel ?icdLabel .
+    }
+    graph pmbb:countIcdMappingsPerMondoTerm
+    {
+        ?mondo pmbb:hasIcdMappingCount ?mondoToIcdCount .
+    }
+    graph <http://example.com/resource/diseaseDepth>
+    {
+        ?mondo mydata:diseaseDepth ?mondoDepth .
+    }
+    bind (?mondoDepth*((ofn:log(654939/?mondoToIcdCount))/(ofn:log(2))) as ?formulaResult)
+   
+    optional
+    {
+        graph pmbb:cached_mondo_icd_mappings
+        {
+            ?mapping2 a graphBuilder:cachedMapping .  
+            ?mapping2 graphBuilder:hasMondoTerm ?mondo2 .
+            ?mapping2 graphBuilder:hasIcdTerm ?icd .
+        }
+        graph pmbb:countIcdMappingsPerMondoTerm
+        {
+            ?mondo2 pmbb:hasIcdMappingCount ?mondoToIcdCount2 .
+        }
+        graph <http://example.com/resource/diseaseDepth>
+        {
+            ?mondo2 mydata:diseaseDepth ?mondoDepth2 .
+        }
+        bind (?mondoDepth2*((ofn:log(654939/?mondoToIcdCount2))/(ofn:log(2))) as ?formulaResult2)
+        filter (?formulaResult2 > ?formulaResult)
+    }
+    Bind (if (!bound(?mapping2), ?mapping, ?unbound) as ?mappingToInsert)
+}
+```
