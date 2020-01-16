@@ -425,7 +425,8 @@ Where
     {
         ?mondo mydata:diseaseDepth ?mondoDepth .
     }
-    bind (?mondoDepth*((ofn:log(654939/?mondoToIcdCount))/(ofn:log(2))) as ?formulaResult)
+    # the number here is the total number of distinct mapped ICD codes in the repository
+    bind (?mondoDepth*((ofn:log(76829/?mondoToIcdCount))/(ofn:log(2))) as ?formulaResult)
    
     optional
     {
@@ -443,7 +444,7 @@ Where
         {
             ?mondo2 mydata:diseaseDepth ?mondoDepth2 .
         }
-        bind (?mondoDepth2*((ofn:log(654939/?mondoToIcdCount2))/(ofn:log(2))) as ?formulaResult2)
+        bind (?mondoDepth2*((ofn:log(76829/?mondoToIcdCount2))/(ofn:log(2))) as ?formulaResult2)
         filter (?formulaResult2 > ?formulaResult)
     }
     Bind (if (!bound(?mapping2), ?mapping, ?unbound) as ?mappingToInsert)
