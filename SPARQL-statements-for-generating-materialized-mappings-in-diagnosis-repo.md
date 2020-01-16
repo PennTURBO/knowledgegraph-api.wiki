@@ -394,6 +394,9 @@ insert
         ?mappingToInsert graphBuilder:icdVersion ?icdVer .
         ?mappingToInsert graphBuilder:icdAsString ?icdCode .
         ?mappingToInsert graphBuilder:icdLabel ?icdLabel .
+        ?mappingToInsert graphBuilder:isRare ?rare .
+        ?mappingToInsert graphBuilder:isCongenital ?congenital .
+        ?mappingToInsert graphBuilder:isSyndromic ?syndromic .
     }
 }
 Where
@@ -410,6 +413,9 @@ Where
         ?mapping graphBuilder:icdVersion ?icdVer .
         ?mapping graphBuilder:icdAsString ?icdCode .
         ?mapping graphBuilder:icdLabel ?icdLabel .
+        ?mapping graphBuilder:isRare ?rare .
+        ?mapping graphBuilder:isCongenital ?congenital .
+        ?mapping graphBuilder:isSyndromic ?syndromic .
     }
     graph pmbb:countIcdMappingsPerMondoTerm
     {
