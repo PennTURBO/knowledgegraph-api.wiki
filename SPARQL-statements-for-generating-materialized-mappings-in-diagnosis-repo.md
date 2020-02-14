@@ -32,8 +32,8 @@ where {
            <http://www.geneontology.org/formats/oboInOwl#id> ?mid
     }
     # this indirectly assures that all included MonDO terms are subclasses of the top level MonDO class
-    graph mydata:mondoHopCounts {
-        ?mondoSub mydata:hopCount  ?approxDepth
+    graph <http://example.com/resource/diseaseDepth> {
+        ?mondoSub mydata:diseaseDepth  ?approxDepth
     }
     {
         bind("mondo->icd" as ?pathFamily)
