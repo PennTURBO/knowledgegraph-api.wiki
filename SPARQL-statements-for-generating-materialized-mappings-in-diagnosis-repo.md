@@ -450,3 +450,26 @@ Where
     Bind (if (!bound(?mapping2), ?mapping, ?unbound) as ?mappingToInsert)
 }
 ```
+
+Create additional types of higher specificity (useful for Neo4j cypher queries)
+
+```
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+Prefix graphBuilder: <http://graphBuilder.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+insert
+{
+    graph graphBuilder:moreSpecificTypes
+    {
+        ?snomedClass a graphBuilder:snomedDisorderClass .
+    }
+}
+Where
+{
+    graph <http://purl.bioontology.org/ontology/SNOMEDCT_US/>
+    {
+        ?snomedClass a owl:Class .
+        ?snomedClass rdfs:subClassOf* <http://purl.bioontology.org/ontology/SNOMEDCT_US/64572001>
+    }
+}
+```
