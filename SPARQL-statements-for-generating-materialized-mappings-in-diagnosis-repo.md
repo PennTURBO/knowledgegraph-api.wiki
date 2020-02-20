@@ -473,3 +473,66 @@ Where
     }
 }
 ```
+
+```
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+Prefix graphBuilder: <http://graphBuilder.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+insert
+{
+    graph graphBuilder:moreSpecificTypes
+    {
+        ?mondoClass a graphBuilder:mondoDiseaseClass .
+    }
+}
+Where
+{
+    graph <http://purl.obolibrary.org/obo/mondo.owl>
+    {
+        ?mondoClass a owl:Class .
+        ?mondoClass rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0000001>
+    }
+}
+```
+
+```
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+Prefix graphBuilder: <http://graphBuilder.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+insert
+{
+    graph graphBuilder:moreSpecificTypes
+    {
+        ?icd9class a graphBuilder:icd9Class .
+    }
+}
+Where
+{
+    graph <http://purl.bioontology.org/ontology/ICD9CM/>
+    {
+        ?icd9class a owl:Class .
+        filter(STRSTARTS(str(?icd9class), "http://purl.bioontology.org/ontology/ICD9CM/"))
+    }
+}
+```
+
+```
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+Prefix graphBuilder: <http://graphBuilder.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+insert
+{
+    graph graphBuilder:moreSpecificTypes
+    {
+        ?icd10class a graphBuilder:icd10Class .
+    }
+}
+Where
+{
+    graph <http://purl.bioontology.org/ontology/ICD10CM/>
+    {
+        ?icd10class a owl:Class .
+        filter(STRSTARTS(str(?icd10class), "http://purl.bioontology.org/ontology/ICD10CM/"))
+    }
+}
+```
