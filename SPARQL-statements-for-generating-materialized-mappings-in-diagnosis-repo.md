@@ -466,10 +466,12 @@ insert
 }
 Where
 {
-    graph <http://purl.bioontology.org/ontology/SNOMEDCT_US/>
+    #graph <http://purl.bioontology.org/ontology/SNOMEDCT_US/>
+    graph <http://purl.bioontology.org/ontology/SNOMEDCT/>
     {
         ?snomedClass a owl:Class .
-        ?snomedClass rdfs:subClassOf* <http://purl.bioontology.org/ontology/SNOMEDCT_US/64572001>
+        #?snomedClass rdfs:subClassOf* <http://purl.bioontology.org/ontology/SNOMEDCT_US/64572001>
+        ?snomedClass rdfs:subClassOf* <http://purl.bioontology.org/ontology/SNOMEDCT/64572001>
     }
 }
 ```
